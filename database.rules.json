@@ -5,19 +5,19 @@
     "products": {
       ".read": true,
       "$id": {
-        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || (root.child('companyUsers').child(auth.uid).child('approved').val() === true && newData.child('companyId').val() === root.child('companyUsers').child(auth.uid).child('code').val()))"
+        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || root.child('companyUsers').child(auth.uid).child('code').val() === newData.child('companyId').val())"
       }
     },
     "news": {
       ".read": true,
       "$id": {
-        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || (root.child('companyUsers').child(auth.uid).child('approved').val() === true && newData.child('companyId').val() === root.child('companyUsers').child(auth.uid).child('code').val()))"
+        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || root.child('companyUsers').child(auth.uid).child('code').val() === newData.child('companyId').val())"
       }
     },
     "users": {
       "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')",
+        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')"
       }
     },
     "holdings": {
@@ -35,24 +35,26 @@
     "depositRequests": {
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')",
-        ".write": "auth != null && auth.uid === $uid"
+        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')"
       }
     },
     "companyUsers": {
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')",
-        ".write": "auth != null && ((auth.uid === $uid && newData.child('approved').val() === false) || auth.uid === 'ISI_UID_ADMIN')"
+        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')"
       }
     },
     "companies": {
       "$code": {
         ".read": true,
-        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || (root.child('companyUsers').child(auth.uid).child('code').val() === $code && !data.exists()))"
+        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || root.child('companyUsers').child(auth.uid).child('code').val() === $code)"
       }
     },
-    "companyInvites": {
+    "companyCodes": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'ISI_UID_ADMIN'"
+      "$code": {
+        ".write": "auth != null && (!data.exists() && newData.val() === auth.uid || auth.uid === 'ISI_UID_ADMIN')"
+      }
     },
     "userPins": {
       "$uid": {

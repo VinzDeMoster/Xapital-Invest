@@ -1,40 +1,23 @@
-VINZTRADE — PROTOTIPE SIMULASI
-================================
+VINZTRADE — PAKET PERBAIKAN MENYELURUH
 
-ISI BUNDLE
-- vinztrade.html: website utama pengguna
-- vinztrade-business.html: portal perusahaan
-- firebase-config.js: konfigurasi bersama
-- database.rules.json: contoh aturan awal Realtime Database
+ISI PAKET
+- index.html: website pengguna (login/daftar, Beranda, Saham, Crypto, Portofolio, chart, transaksi simulasi, permintaan saldo virtual).
+- business/index.html: website perusahaan (login/daftar, kode perusahaan, profil, produk, harga/supply, berita, panel admin saldo virtual).
+- firebase-config.js: konfigurasi Firebase yang sama untuk kedua website.
+- database.rules.json: contoh Realtime Database Rules untuk struktur data ini.
+
+CARA PASANG DI GITHUB PAGES
+1. Website pertama: unggah index.html dan firebase-config.js ke repository pertama.
+2. Website kedua: unggah business/index.html sebagai index.html pada repository kedua, dan salin firebase-config.js ke root repository kedua.
+3. Firebase Console > Realtime Database > Rules: salin isi database.rules.json, ganti setiap teks ISI_UID_ADMIN dengan UID akun admin utama, lalu Publish.
+4. Buka Firebase Authentication dan aktifkan Email/Password.
+5. Pastikan kedua website memakai project Firebase dan databaseURL yang sama.
+
+ADMIN UTAMA
+- Buat akun admin melalui website pengguna atau Firebase Authentication.
+- Salin UID akun tersebut dari Firebase Console > Authentication > Users.
+- Ganti ISI_UID_ADMIN di firebase-config.js dan di database.rules.json dengan UID tersebut.
+- Untuk login ke website perusahaan sebagai admin, akun admin harus punya data companyUsers/{UID}; panel admin lebih cocok dibuat sebagai akun perusahaan khusus. Jangan bagikan UID admin dan jangan gunakan akun admin untuk umum.
 
 PENTING
-Ini hanya prototipe paper-trading dengan saldo virtual. Jangan gunakan untuk menerima deposit uang sungguhan, menawarkan saham/crypto nyata, atau menyimpan data sensitif. Frontend GitHub Pages dapat dilihat siapa pun dan kode JavaScript tidak bisa menyimpan rahasia.
-
-PERSIAPAN FIREBASE
-1. Buat satu project Firebase.
-2. Aktifkan Authentication > Sign-in method > Email/Password.
-3. Buat Realtime Database.
-4. Tambahkan Web App, salin konfigurasi ke firebase-config.js.
-5. Kedua website harus menggunakan konfigurasi project/database yang sama.
-6. Terapkan database.rules.json dari Realtime Database > Rules, lalu sesuaikan sebelum dipakai.
-7. Deploy file website dan firebase-config.js ke dua repository GitHub Pages terpisah. Ubah nama HTML menjadi index.html di masing-masing repository.
-
-ALUR KODE PERUSAHAAN
-- Admin utama perlu membuat undangan kode perusahaan pada node companyInvites/<KODE> melalui Firebase Console.
-- Setelah akun perusahaan dibuat, data companyUsers/<UID>/approved perlu diset true setelah admin meninjau pendaftaran.
-- Website bisnis hanya mengizinkan pembuatan produk jika approved=true.
-
-BATASAN PROTOTIPE
-- Fitur transaksi dan saldo di frontend ini belum aman untuk penggunaan publik: pengguna yang paham JavaScript dapat memodifikasi request browser.
-- Rules contoh sengaja tidak membuka izin tulis saldo virtual. Karena itu, deposit yang disetujui dan transaksi aman memerlukan backend tepercaya (misalnya Cloud Functions/Cloud Run) atau server sendiri untuk memvalidasi dan mencatat ledger secara atomik.
-- PIN di contoh ini hanya demonstrasi dan bukan sistem keamanan yang layak produksi. Jangan gunakan PIN asli.
-- Grafik merupakan grafik garis sederhana dari riwayat harga, bukan data pasar real-time.
-- Firebase Storage tidak dipakai; logo memakai teks/nama agar tidak membutuhkan Storage.
-
-Jangan menghapus .read/.write false secara sembarangan untuk “memperbaiki” error. Aturan database yang terlalu terbuka bisa membuat data pengguna dapat dibaca/diubah orang lain.
-
-
-ATURAN DEMO DI ATAS
-Rules demo memberi akses tulis saldo/portofolio milik sendiri agar prototipe bisa dicoba. Ini TIDAK aman untuk uang sungguhan: pemilik akun dapat mengubah saldo dan kepemilikan melalui browser. PIN demo juga tidak dienkripsi dengan metode yang layak produksi. Jangan gunakan untuk layanan publik atau aset bernilai.
-Admin utama: ganti semua teks ISI_UID_ADMIN pada firebase-config.js dan database.rules.json dengan UID akun admin yang benar. Admin dapat mengatur companyUsers/<UID>/approved=true di Firebase Console dan meninjau depositRequests.
-Untuk menguji signup perusahaan, buat companyInvites/<KODE> bernilai {"used":false} melalui Firebase Console.
+Ini aplikasi demo/paper-trading. Saldo, chart, harga, order, dan deposit sepenuhnya simulasi. Tidak ada uang atau aset sungguhan. Kode PIN di-hash di browser, tetapi ini bukan pengganti autentikasi server. Karena operasi trading masih dilakukan dari browser, jangan gunakan untuk menyimpan uang, menerima pembayaran, atau transaksi keuangan nyata. Untuk aplikasi publik sungguhan dibutuhkan backend tepercaya (misalnya Cloud Functions) dan pengujian keamanan profesional.
