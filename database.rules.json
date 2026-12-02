@@ -5,19 +5,19 @@
     "products": {
       ".read": true,
       "$id": {
-        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || root.child('companyUsers').child(auth.uid).child('code').val() === newData.child('companyId').val())"
+        ".write": "auth != null && (auth.uid === 'utA7IB1MSyOYJUORH7PtVc5S1D43' || (root.child('companyUsers').child(auth.uid).child('approved').val() === true && newData.child('companyId').val() === root.child('companyUsers').child(auth.uid).child('code').val()))"
       }
     },
     "news": {
       ".read": true,
       "$id": {
-        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || root.child('companyUsers').child(auth.uid).child('code').val() === newData.child('companyId').val())"
+        ".write": "auth != null && (auth.uid === 'utA7IB1MSyOYJUORH7PtVc5S1D43' || (root.child('companyUsers').child(auth.uid).child('approved').val() === true && newData.child('companyId').val() === root.child('companyUsers').child(auth.uid).child('code').val()))"
       }
     },
     "users": {
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')",
-        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')"
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
       }
     },
     "holdings": {
@@ -34,32 +34,36 @@
     },
     "depositRequests": {
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')",
-        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')"
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'utA7IB1MSyOYJUORH7PtVc5S1D43')",
+        ".write": "auth != null && auth.uid === $uid"
       }
     },
     "companyUsers": {
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')",
-        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'ISI_UID_ADMIN')"
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'utA7IB1MSyOYJUORH7PtVc5S1D43')",
+        ".write": "auth != null && ((auth.uid === $uid && newData.child('approved').val() === false) || auth.uid === 'utA7IB1MSyOYJUORH7PtVc5S1D43')"
       }
     },
     "companies": {
       "$code": {
         ".read": true,
-        ".write": "auth != null && (auth.uid === 'ISI_UID_ADMIN' || root.child('companyUsers').child(auth.uid).child('code').val() === $code)"
+        ".write": "auth != null && (auth.uid === 'utA7IB1MSyOYJUORH7PtVc5S1D43' || (root.child('companyUsers').child(auth.uid).child('code').val() === $code && !data.exists()))"
       }
     },
-    "companyCodes": {
+    "companyInvites": {
       ".read": true,
-      "$code": {
-        ".write": "auth != null && (!data.exists() && newData.val() === auth.uid || auth.uid === 'ISI_UID_ADMIN')"
-      }
+      ".write": "auth != null && auth.uid === 'utA7IB1MSyOYJUORH7PtVc5S1D43'"
     },
     "userPins": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "companyCodes": {
+      ".read": true,
+      "$code": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
       }
     }
   }
