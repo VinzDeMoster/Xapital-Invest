@@ -1,0 +1,14 @@
+INVESTA - simulasi trading (saldo virtual) dengan Firebase
+
+1. Firebase Console (console.firebase.google.com) > buat project > tambah aplikasi Web.
+   Salin konfigurasinya ke firebase.js (baris "const cfg").
+2. Build > Authentication > Get started > aktifkan "Email/Password".
+3. Build > Firestore Database > Create database. Tab Rules: tempel isi firestore.rules > Publish.
+4. Upload SEMUA isi folder ini ke repo GitHub. Settings > Pages > Branch main > Save.
+5. Alamat (ganti USER dan REPO):
+   Investor    : https://USER.github.io/REPO/investor/
+   Perusahaan  : https://USER.github.io/REPO/perusahaan/
+6. Firebase > Authentication > Settings > Authorized domains > tambahkan USER.github.io
+
+Uji lokal: python3 -m http.server di folder ini, buka http://localhost:8000
+(file harus lewat server, tidak bisa dibuka langsung dari penyimpanan).
